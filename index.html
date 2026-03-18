@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>联特科技 - 10G光模块实习项目 | 林哥</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: "Microsoft YaHei", sans-serif; background: linear-gradient(135deg, #f5f7fa 0%, #e4e8ec 100%); color: #333; line-height: 1.7; }
+        
+        /* 头部 */
+        .header { background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); padding: 50px 20px; text-align: center; color: #fff; }
+        .header h1 { font-size: 2.5em; margin-bottom: 10px; }
+        .header .subtitle { font-size: 1.2em; opacity: 0.9; }
+        .header .info { margin-top: 15px; font-size: 0.95em; opacity: 0.85; }
+        
+        /* 统计栏 */
+        .stats-bar { display: flex; justify-content: center; gap: 40px; padding: 25px; background: #fff; flex-wrap: wrap; box-shadow: 0 2px 10px rgba(0,0,0,0.05); }
+        .stat-item { text-align: center; }
+        .stat-value { font-size: 2em; font-weight: bold; color: #667eea; }
+        .stat-label { color: #666; font-size: 0.9em; }
+        
+        /* 主内容 */
+        .container { max-width: 1200px; margin: 0 auto; padding: 30px 20px; }
+        
+        /* 区块 */
+        .section { background: #fff; border-radius: 15px; padding: 30px; margin-bottom: 25px; box-shadow: 0 2px 12px rgba(0,0,0,0.06); }
+        .section-title { font-size: 1.5em; color: #667eea; margin-bottom: 20px; padding-bottom: 12px; border-bottom: 2px solid #667eea; display: flex; align-items: center; gap: 10px; }
+        
+        /* 项目介绍 */
+        .intro-text { color: #555; font-size: 1.02em; }
+        .intro-text p { margin-bottom: 12px; text-indent: 2em; }
+        .intro-text strong { color: #764ba2; }
+        
+        /* 技术标签 */
+        .tech-tags { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 15px; }
+        .tech-tag { background: #f0f0f0; padding: 8px 16px; border-radius: 20px; font-size: 0.9em; border: 1px solid #e0e0e0; }
+        
+        /* 时间线 */
+        .timeline { position: relative; padding-left: 25px; border-left: 3px solid #667eea; margin-left: 10px; }
+        .timeline-item { position: relative; margin-bottom: 20px; padding-left: 20px; }
+        .timeline-item::before { content: ''; position: absolute; left: -27px; top: 3px; width: 12px; height: 12px; background: #667eea; border-radius: 50%; border: 2px solid #fff; }
+        .timeline-title { font-weight: bold; color: #333; margin-bottom: 4px; }
+        .timeline-desc { color: #666; font-size: 0.95em; }
+        
+        /* 成果卡片 */
+        .results-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 15px; }
+        .result-card { background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: #fff; padding: 20px; border-radius: 12px; text-align: center; }
+        .result-value { font-size: 1.8em; font-weight: bold; }
+        .result-label { font-size: 0.9em; opacity: 0.9; margin-top: 5px; }
+        
+        /* 图片画廊 */
+        .gallery-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; }
+        .gallery-item { background: #f8f9fa; border-radius: 12px; overflow: hidden; }
+        .gallery-item img { width: 100%; height: 220px; object-fit: cover; }
+        .gallery-caption { padding: 12px; text-align: center; font-weight: 500; color: #555; }
+        
+        /* 文件区域 */
+        .file-category { margin-bottom: 25px; }
+        .file-category-title { font-size: 1.15em; color: #764ba2; margin-bottom: 12px; display: flex; align-items: center; gap: 8px; }
+        .file-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 12px; }
+        .file-item { display: flex; align-items: center; justify-content: space-between; background: #f8f9fa; padding: 12px 15px; border-radius: 8px; }
+        .file-item:hover { background: #e8ecf1; }
+        .file-info { display: flex; align-items: center; gap: 10px; }
+        .file-icon { font-size: 1.3em; }
+        .file-name { font-weight: 500; }
+        .file-size { color: #888; font-size: 0.85em; }
+        .download-btn { background: #667eea; color: #fff; border: none; padding: 6px 14px; border-radius: 15px; text-decoration: none; font-size: 0.85em; }
+        .download-btn:hover { background: #764ba2; }
+        
+        /* 页脚 */
+        .footer { text-align: center; padding: 30px; background: #fff; color: #666; margin-top: 30px; }
+        .footer p { margin: 5px 0; font-size: 0.95em; }
+        
+        @media (max-width: 768px) { .header h1 { font-size: 1.8em; } .file-grid { grid-template-columns: 1fr; } }
+    </style>
+</head>
+<body>
+    <!-- 头部 -->
+    <div class="header">
+        <h1>10G 光模块研发实习项目</h1>
+        <div class="subtitle">联特科技有限公司 × 中南民大实验班</div>
+        <div class="info">测试策略制定 | PCBA/TOSA/ROSA可测试性设计 | 仿真验证</div>
+    </div>
+    
+    <!-- 统计 -->
+    <div class="stats-bar">
+        <div class="stat-item"><div class="stat-value">185</div><div class="stat-label">项目文件</div></div>
+        <div class="stat-item"><div class="stat-value">546MB</div><div class="stat-label">文件总量</div></div>
+        <div class="stat-item"><div class="stat-value">86%</div><div class="stat-label">耦合效率</div></div>
+        <div class="stat-item"><div class="stat-value">优秀</div><div class="stat-label">实习评定</div></div>
+    </div>
+    
+    <div class="container">
+        <!-- 项目介绍 -->
+        <div class="section">
+            <h2 class="section-title">📋 项目介绍</h2>
+            <div class="intro-text">
+                <p>本人在<strong>联特科技有限公司</strong>完成10G光模块研发实习（2025.03-2025.05），担任学习委员。主要负责<strong>PCBA、TOSA（发射组件）、ROSA（接收组件）</strong>的可测试性设计与验证工作。</p>
+                
+                <p>光模块是光纤通信系统核心器件，负责电信号与光信号转换。本人参与从测试策略制定、仿真验证到测试报告撰写的完整研发流程，确保产品达到行业标准要求。</p>
+                
+                <div class="tech-tags">
+                    <span class="tech-tag">Altium Designer</span>
+                    <span class="tech-tag">Si9000 阻抗计算</span>
+                    <span class="tech-tag">Zemax 光学仿真</span>
+                    <span class="tech-tag">HFSS 电磁仿真</span>
+                    <span class="tech-tag">SolidWorks 3D</span>
+                    <span class="tech-tag">AutoCAD</span>
+                </div>
+            </div>
+        </div>
+        
+        <!-- 项目流程 -->
+        <div class="section">
+            <h2 class="section-title">🔄 实习工作流程</h2>
+            <div class="timeline">
+                <div class="timeline-item">
+                    <div class="timeline-title">📝 测试策略制定</div>
+                    <div class="timeline-desc">制定PCBA、TOSA/ROSA可测试性设计方案，确定测试覆盖率和信号完整性要求，完成测试点布局规划</div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-title">🖥️ PCB可测试性设计</div>
+                    <div class="timeline-desc">使用Altium Designer绘制PCB，Si9000进行阻抗计算（差分100Ω±5%，单端50Ω±5%），确保信号完整性</div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-title">🔬 光学仿真验证</div>
+                    <div class="timeline-desc">使用Zemax进行透镜耦合设计，HFSS进行高频电磁仿真（S11<-25dB@25GHz），优化光学性能</div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-title">📐 测试夹具设计</div>
+                    <div class="timeline-desc">使用AutoCAD/SolidWorks绘制测试夹具图纸，支撑夹具开发与制造</div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-title">🔧 执行验证测试</div>
+                    <div class="timeline-desc">使用示波器、光功率计、误码仪等设备进行信号/光学性能测试</div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-title">📑 报告撰写与审批</div>
+                    <div class="timeline-desc">分析测试数据，撰写测试报告，通过企业审批，成功制作实物样品</div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- 项目成果 -->
+        <div class="section">
+            <h2 class="section-title">🏆 项目成果</h2>
+            <div class="results-grid">
+                <div class="result-card"><div class="result-value">✅ 通过</div><div class="result-label">企业审批</div></div>
+                <div class="result-card"><div class="result-value">✅ 实物</div><div class="result-label">样品制作</div></div>
+                <div class="result-card"><div class="result-value">86%</div><div class="result-label">耦合效率</div></div>
+                <div class="result-card"><div class="result-value">>55dB</div><div class="result-label">回波损耗</div></div>
+                <div class="result-card"><div class="result-value">±5.4nm</div><div class="result-label">贴装精度</div></div>
+                <div class="result-card"><div class="result-value">优秀</div><div class="result-label">学员评定</div></div>
+            </div>
+        </div>
+        
+        <!-- 设计展示 -->
+        <div class="section">
+            <h2 class="section-title">🖼️ 设计展示</h2>
+            
+            <h3 style="color:#764ba2;margin:15px 0 10px;">1. TOSA 结构爆炸图</h3>
+            <div class="gallery-grid" style="margin-bottom:20px;">
+                <div class="gallery-item"><img src="images/917d9c2f-c837-4378-96a2-9cf2d52646dc.jpg"><div class="gallery-caption">TOSA 结构爆炸图 - 展示激光器、透镜座、TO管座等部件装配关系</div></div>
+            </div>
+            
+            <h3 style="color:#764ba2;margin:15px 0 10px;">2. TO-Can 管座图纸</h3>
+            <div class="gallery-grid" style="margin-bottom:20px;">
+                <div class="gallery-item"><img src="images/6ca3850a-fa92-4267-a8f9-dd561226dd05.png"><div class="gallery-caption">TO-Can管座图纸 - 4引脚布局，精密尺寸标注</div></div>
+                <div class="gallery-item"><img src="images/360589a1-758f-4b93-993e-583a7e569f3a.png"><div class="gallery-caption">球透镜金属盖帽 - 光学组件设计图纸</div></div>
+                <div class="gallery-item"><img src="images/bc9b1daf-2694-4537-a594-e437930a0819.png"><div class="gallery-caption">管座细节图 - 引脚精密加工</div></div>
+            </div>
+            
+            <h3 style="color:#764ba2;margin:15px 0 10px;">3. Zemax 光学仿真</h3>
+            <div class="gallery-grid" style="margin-bottom:20px;">
+                <div class="gallery-item"><img src="images/b63c360e-9bf4-4f03-9216-9907e08c7353.png"><div class="gallery-caption">球透镜仿真 - 耦合效率99.5%，波长1310nm</div></div>
+                <div class="gallery-item"><img src="images/81148632-859b-4133-903b-841a6cef1677.png"><div class="gallery-caption">双凸透镜设计 - 光纤耦合仿真</div></div>
+            </div>
+            
+            <h3 style="color:#764ba2;margin:15px 0 10px;">4. 测试与装配</h3>
+            <div class="gallery-grid">
+                <div class="gallery-item"><img src="images/b56eea52-9bd9-4ada-97aa-f189a450b1e1.png"><div class="gallery-caption">测试夹具 - PCBA功能测试工装</div></div>
+                <div class="gallery-item"><img src="images/dccd32fa-1b88-446f-9c04-268137a70238.png"><div class="gallery-caption">显微检测 - PCB焊点质量检查</div></div>
+            </div>
+        </div>
+        
+        <!-- 项目文件 -->
+        <div class="section">
+            <h2 class="section-title">📥 项目文件下载</h2>
+            
+            <!-- 1. 核心报告 -->
+            <div class="file-category">
+                <h3 class="file-category-title">📋 核心报告</h3>
+                <div class="file-grid">
+                    <div class="file-item">
+                        <div class="file-info"><span class="file-icon">📋</span><div><div class="file-name">测试报告_10G光模块</div><div class="file-size">38 KB</div></div></div>
+                        <a href="downloads/TestReport_10G_OpticalModule.docx" class="download-btn" download>下载</a>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- 2. 实习文档 -->
+            <div class="file-category">
+                <h3 class="file-category-title">📄 实习文档</h3>
+                <div class="file-grid">
+                    <div class="file-item">
+                        <div class="file-info"><span class="file-icon">📝</span><div><div class="file-name">实习报告</div><div class="file-size">306 KB</div></div></div>
+                        <a href="downloads/21e15ef8-3b0d-4a60-accc-44995596b435.docx" class="download-btn" download>下载</a>
+                    </div>
+                    <div class="file-item">
+                        <div class="file-info"><span class="file-icon">📋</span><div><div class="file-name">实习鉴定表</div><div class="file-size">17 KB</div></div></div>
+                        <a href="downloads/8a8b7a8e-8d97-4c43-9647-bc9616e57234.docx" class="download-btn" download>下载</a>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- 3. 技术文档 -->
+            <div class="file-category">
+                <h3 class="file-category-title">📝 技术文档</h3>
+                <div class="file-grid">
+                    <div class="file-item">
+                        <div class="file-info"><span class="file-icon">📄</span><div><div class="file-name">装配工艺</div><div class="file-size">314 KB</div></div></div>
+                        <a href="downloads/a9bf225a-3edc-480d-9e74-4bc6703f6c9e.docx" class="download-btn" download>下载</a>
+                    </div>
+                    <div class="file-item">
+                        <div class="file-info"><span class="file-icon">📄</span><div><div class="file-name">耦合容差分析</div><div class="file-size">645 KB</div></div></div>
+                        <a href="downloads/3bdac75b-319b-4a24-b5ea-246ea2de4431.docx" class="download-btn" download>下载</a>
+                    </div>
+                    <div class="file-item">
+                        <div class="file-info"><span class="file-icon">📄</span><div><div class="file-name">PCB工艺</div><div class="file-size">29 KB</div></div></div>
+                        <a href="downloads/a47f1476-6919-436b-8c64-65788e7cdf53.docx" class="download-btn" download>下载</a>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- 4. 测试数据 -->
+            <div class="file-category">
+                <h3 class="file-category-title">📊 测试数据</h3>
+                <div class="file-grid">
+                    <div class="file-item">
+                        <div class="file-info"><span class="file-icon">📊</span><div><div class="file-name">光学测试数据</div><div class="file-size">10 KB</div></div></div>
+                        <a href="downloads/0c7b5fb8-26f7-4250-980a-977bdb3d8c1d.xlsx" class="download-btn" download>下载</a>
+                    </div>
+                    <div class="file-item">
+                        <div class="file-info"><span class="file-icon">📊</span><div><div class="file-name">物料清单_BOM</div><div class="file-size">34 KB</div></div></div>
+                        <a href="downloads/a8337e0a-16cf-40a5-863b-c98776668d77.xls" class="download-btn" download>下载</a>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- 5. PCB设计 -->
+            <div class="file-category">
+                <h3 class="file-category-title">🖥️ PCB设计</h3>
+                <div class="file-grid">
+                    <div class="file-item">
+                        <div class="file-info"><span class="file-icon">🔲</span><div><div class="file-name">10G光模块主板</div><div class="file-size">1.59 MB</div></div></div>
+                        <a href="downloads/2085e325-0eb4-49e8-9cd2-a1d97d91852c.PcbDoc" class="download-btn" download>下载</a>
+                    </div>
+                    <div class="file-item">
+                        <div class="file-info"><span class="file-icon">🔲</span><div><div class="file-name">ROSA接收组件PCB</div><div class="file-size">2.37 MB</div></div></div>
+                        <a href="downloads/2e13d2c2-3997-4250-8107-d29e1d4b03a5.PcbDoc" class="download-btn" download>下载</a>
+                    </div>
+                    <div class="file-item">
+                        <div class="file-info"><span class="file-icon">🔲</span><div><div class="file-name">TOSA发射组件PCB</div><div class="file-size">2.43 MB</div></div></div>
+                        <a href="downloads/ee7ec3d3-ba5b-4359-9b2d-eee483585b53.PcbDoc" class="download-btn" download>下载</a>
+                    </div>
+                    <div class="file-item">
+                        <div class="file-info"><span class="file-icon">🔲</span><div><div class="file-name">原理图</div><div class="file-size">1.02 MB</div></div></div>
+                        <a href="downloads/3902bf05-05b1-495c-a924-af3c9f3038d8.DSN" class="download-btn" download>下载</a>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- 6. 3D模型 -->
+            <div class="file-category">
+                <h3 class="file-category-title">🎨 3D结构模型</h3>
+                <div class="file-grid">
+                    <div class="file-item">
+                        <div class="file-info"><span class="file-icon">📦</span><div><div class="file-name">TOSA组件装配</div><div class="file-size">93 KB</div></div></div>
+                        <a href="downloads/091d1c3e-865d-4c2d-90cf-0d5370316f2e.SLDASM" class="download-btn" download>下载</a>
+                    </div>
+                    <div class="file-item">
+                        <div class="file-info"><span class="file-icon">📦</span><div><div class="file-name">整体装配体</div><div class="file-size">189 KB</div></div></div>
+                        <a href="downloads/37201462-a83b-461a-818c-f4c37d108433.SLDASM" class="download-btn" download>下载</a>
+                    </div>
+                    <div class="file-item">
+                        <div class="file-info"><span class="file-icon">📦</span><div><div class="file-name">结构零件</div><div class="file-size">143 KB</div></div></div>
+                        <a href="downloads/10e0b2dc-8a52-41e5-8e1c-6619d80392d2.SLDPRT" class="download-btn" download>下载</a>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- 7. PPT汇报 -->
+            <div class="file-category">
+                <h3 class="file-category-title">📊 项目汇报PPT</h3>
+                <div class="file-grid">
+                    <div class="file-item">
+                        <div class="file-info"><span class="file-icon">📑</span><div><div class="file-name">项目汇报</div><div class="file-size">23.8 MB</div></div></div>
+                        <a href="downloads/11c80d9b-48f0-4ea9-8d40-74b448607155.pptx" class="download-btn" download>下载</a>
+                    </div>
+                    <div class="file-item">
+                        <div class="file-info"><span class="file-icon">📑</span><div><div class="file-name">技术总结</div><div class="file-size">5.79 MB</div></div></div>
+                        <a href="downloads/ad64ed23-b214-407a-9ed2-dd7c1986b584.ppt" class="download-btn" download>下载</a>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- 8. PDF -->
+            <div class="file-category">
+                <h3 class="file-category-title">📑 参考文档PDF</h3>
+                <div class="file-grid">
+                    <div class="file-item">
+                        <div class="file-info"><span class="file-icon">📕</span><div><div class="file-name">设计规范_Zemax</div><div class="file-size">1.83 MB</div></div></div>
+                        <a href="downloads/406f923c-d5e5-414e-980a-a208996dbf21.pdf" class="download-btn" download>下载</a>
+                    </div>
+                    <div class="file-item">
+                        <div class="file-info"><span class="file-icon">📕</span><div><div class="file-name">产品规格书</div><div class="file-size">734 KB</div></div></div>
+                        <a href="downloads/2ffad6c7-dd9a-470d-adf4-ddb9131747b5.pdf" class="download-btn" download>下载</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- 页脚 -->
+    <footer class="footer">
+        <p>© 2025 联特科技有限公司 | 实习项目</p>
+        <p>田晓林 | 信息与通信工程学院 | 通信工程专业 | 学习委员</p>
+        <p>指导工程师：郑老师 | 实习时间：2025年3月-5月</p>
+    </footer>
+</body>
+</html>
